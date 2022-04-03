@@ -7,7 +7,7 @@ There are two variants of BJM: `bjm` and `bjmc`, where the `c`-suffix means "can
 We'd like to suggest to name files that contains a single JSON value encoded in BJM with extensions `.json.bjm` and `.json.bjmc`; and files that contains 0 or more JSON values `.jsonl.bjm` or `.jsonl.bjmc`.
 
 ## basic format
-each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `byte-stream`s (of fixed length).
+each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length).
 
 ## tags
 - 
