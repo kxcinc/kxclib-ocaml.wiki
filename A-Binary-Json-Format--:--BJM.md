@@ -13,11 +13,11 @@ type jsonm_token = [
   | `Bool of bool
   | `String of string
   | `Float of float
-  | `Name of string
-  | `As
-  | `Ae
-  | `Os
-  | `Oe
+  | `Name of string (* object field name *)
+  | `As (* start of array *)
+  | `Ae (* end of array *)
+  | `Os (* start of object *)
+  | `Oe (* end of object *)
   ]
 ```
 
