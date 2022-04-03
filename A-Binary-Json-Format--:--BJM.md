@@ -21,7 +21,7 @@ type jsonm_token = [
   ]
 ```
 
-## todo: +bjmf -- BJM Fast
+## todo: +bjmf -- BJM Feast
 a variant that directly encode jsonm_token sequences
 
 ## basic format
