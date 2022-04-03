@@ -2,12 +2,19 @@
 
 Here we introduce a binary data exchange format mostly based on the popular JSON format and inspired by the OCaml non-blocking JSON library---Jsonm ( https://github.com/dbuenzli/jsonm ). We'd like to name the encoding scheme "BJM".
 
-There are two variants of BJM: `bjm` and `bjmc`, where the `c`-suffix means "canonical" and is designed to be a canonical encoding in the sense that two equivalent JSON value should be encoded into exactly the same string.
+There are two variants of BJM: `bjmr` and `bjmc`, where the `c`-suffix means "canonical" and is designed to be a canonical encoding in the sense that two equivalent JSON value should be encoded into exactly the same string; the `r`-suffix (often omitted when there is no ambiguity) means "relaxed" and is the default variant.
 
-We'd like to suggest to name files that contains a single JSON value encoded in BJM with extensions `.json.bjm` and `.json.bjmc`; and files that contains 0 or more JSON values `.jsonl.bjm` or `.jsonl.bjmc`.
+We'd like to suggest to name files that contains a single JSON value encoded in BJM with extensions `.json.bjm` and `.json.bjmc`; and files that contains multiple (i.e. 0 or more) JSON values `.jsonl.bjm` or `.jsonl.bjmc`.
 
 ## basic format
-each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length).
+each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length). an encoded value always starts with a bjm-document-header (currently min 5bytes)
+
+multiple JSON encoded values can (in case of bjmc, only the second form or a single value (i.e. a single header per file/input) is acceptable)
+1. be simply concatenated, each with their own bjm-document-header; or
+2. share a single bjm-document-header, in which case the second token in the document should be an element-count-token that gives
+  the exact number of how many values this header should be applied to;
+  in this case, the doc-len and checksum (if included) in the header covers all the values; or
+3. a mix of the above
 
 ## tags
 - 
