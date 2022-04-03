@@ -156,6 +156,17 @@ notes
                   (more specifically, the _0 variant) or not is determined using the
                   "canonical base64-encoded data-string decision algorithm"
 
+## nat encoding
+- n < 127 : as single byte, interpreted as unsigned int
+- 127 <= n < 2^14 : as two bytes, first byte MSBs = 10, interpreted as unsigned int with MSB cleared
+- n >= 2^14 (=16,384) : first byte = 11(c{6}), where c is
+    - all 1's, then k = (next 2byte as uint16 (not all 1's),
+      then len = (next k-bytes as unsigned int),
+      then next len-bytes interpreted as unsigned int as the final value;
+      in the case next 2bytes all 1's, the same scheme applies recursively
+    - otherwise, len = (next (c as unsigned int) bytes),
+      then next len-bytes interpreted as unsigned int as the final value
+
 ## canonical base64-encoded data-string decision algorithm
 - if the string contains only base64 alphabet and the whole string is
   a valid base64 encoded string, then treat as base64-encoded data-string
