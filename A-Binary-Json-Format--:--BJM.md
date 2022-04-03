@@ -6,6 +6,21 @@ There are two variants of BJM: `bjmr` and `bjmc`, where the `c`-suffix means "ca
 
 We'd like to suggest to name files that contains a single JSON value encoded in BJM with extensions `.json.bjm` and `.json.bjmc`; and files that contains multiple (i.e. 0 or more) JSON values `.jsonl.bjm` or `.jsonl.bjmc`.
 
+## ref: Jsonm tokens
+```ocaml
+type jsonm_token = [
+  | `Null
+  | `Bool of bool
+  | `String of string
+  | `Float of float
+  | `Name of string
+  | `As
+  | `Ae
+  | `Os
+  | `Oe
+  ]
+```
+
 ## basic format
 each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length). an encoded value always starts with a bjm-document-header (currently min 5bytes)
 
