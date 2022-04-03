@@ -9,7 +9,7 @@ We'd like to suggest to name files that contains a single JSON value encoded in 
 ## basic format
 each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length). an encoded value always starts with a bjm-document-header (currently min 5bytes)
 
-multiple JSON encoded values can (in case of bjmc, only the second form or a single value (i.e. a single header per file/input) is acceptable)
+multiple JSON encoded values appearing in the same file/input-source can (in case of bjmc, only the second form or a single value (i.e. a single header per file/input-source) is acceptable)
 1. be simply concatenated, each with their own bjm-document-header; or
 2. share a single bjm-document-header, in which case the second token in the document should be an element-count-token that gives
   the exact number of how many values this header should be applied to;
