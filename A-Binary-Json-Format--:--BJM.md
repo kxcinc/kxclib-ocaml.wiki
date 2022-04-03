@@ -107,10 +107,15 @@ notes
 - 1110_0000 => null
 - 1110_0010 => false
 - 1110_0011 => true
-- 1110_0100/0101 => As / Ae; in bjmc As must be followed by an element count token
-- 1110_0110/0111 => Os / Oe; in bjmc,
-                    - Os must be followed by an element count token
-                    - field names ordered lexicographically as byte string (UTF-8 NFKC)
+- 1110_0100 => As; in bjmc As must be followed by an element count token
+- 1110_0101 => Os, in bjmc,
+               - Os must be followed by an element count token
+               - field names ordered lexicographically as byte string (UTF-8 NFKC)
+- 1110_0110 => Ae/Oe
+- 1110_0111 => element length, followed by an nat, in case of Object,
+               in bjmc, exactly complex elements must have length tags as preamble;
+               "complex elements" are values (in case of obj, comb of key and value) whose
+               total length requires parsing >= 5 tokens
 - 1110_10_00/01/10/11 => 8/16/32-bit 2's-comp int / 64-bit IEEE 754 double-precision float
   - bjmc should always encode integers as shortest int when possible;
     i.e. also when 0 <= n < 64, n should be encoded as 00(n)_2
@@ -126,6 +131,7 @@ notes
     - ideas: uuid/timestamp(also date, etc.)
     - ideas: header extension field (flag about could/could-not ignore when not supported)
     - ideas: nested BJM document / compressed blob/nested-doc
+    - ideas: element index
 
 - 1111_010_0/1 => checksum for previous/next value;
                   followed by 1 numeric symbol value, one nat, and 1 lenth-byte, where
