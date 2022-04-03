@@ -24,7 +24,7 @@ type jsonm_token = [
 ## todo: +bjmf -- BJM Feast
 a variant that directly encodes jsonm_token sequences. does not need versioning. file extension ".json.bjmf" or ".jsonl.bjmf"; multiple values simply concatenated together.
 
-header === magic === e2 98 ba (unicode : U+263A "White Smiling Face")
+header = magic : e2 98 ba (unicode : U+263A "White Smiling Face")
 
 uses :
 - same token for null, true/false, As/Ae, Os/Oe
