@@ -24,7 +24,7 @@ in text, use the format `BJM.[version-number][optionally, "c/r"]`, e.g.
 - `BJM.0r` => BJM Relaxed, Version 0
 
 as an code-string, use the format `bjm[optionally, "c/r"][version-number]`, e.g.
-- `bjm0` => BJM, Version 0 (both c&r acceptable)
+- `bjm0` => BJM, Version 0 (in case both c&r are acceptable or could be produced, it is recommended for producer to specify c/r)
 - `bjmc0` => BJM Canonical, Version 0
 - `bjmr0` => BJM Relaxed, Version 0
 
