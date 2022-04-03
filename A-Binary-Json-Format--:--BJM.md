@@ -107,9 +107,9 @@ notes
 - 1110_0000 => null
 - 1110_0010 => false
 - 1110_0011 => true
-- 1110_0100/0101 => As / Ae; in bjmc As should be followed by an element count token
+- 1110_0100/0101 => As / Ae; in bjmc As must be followed by an element count token
 - 1110_0110/0111 => Os / Oe; in bjmc,
-                    - Os should be followed by an element count token
+                    - Os must be followed by an element count token
                     - field names ordered lexicographically as byte string (UTF-8 NFKC)
 - 1110_10_00/01/10/11 => 8/16/32-bit 2's-comp int / 64-bit IEEE 754 double-precision float
   - bjmc should always encode integers as shortest int when possible;
