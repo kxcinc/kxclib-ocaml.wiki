@@ -120,7 +120,7 @@ notes
                       not allowed in bjmc
 
 - 1111_1111 => "data-stream interrupted" symbol
-- 1111_11_00/01/10 => reserved
+- 1111_11_00/01/10 => reserved (ideas: big-int/rational/float, envelop, multi-byte-tag)
 
 - 1111_010_0/1 => checksum for previous/next value;
                   followed by 1 numeric symbol value, one nat, and 1 lenth-byte, where
