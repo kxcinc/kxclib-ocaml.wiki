@@ -21,6 +21,9 @@ type jsonm_token = [
   ]
 ```
 
+## todo: +bjmf -- BJM Fast
+a variant that directly encode jsonm_token sequences
+
 ## basic format
 each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length). an encoded value always starts with a bjm-document-header (currently min 5bytes)
 
