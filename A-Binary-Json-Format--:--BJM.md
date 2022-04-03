@@ -122,7 +122,7 @@ notes
 - 1111_1111 => "data-stream interrupted" symbol
 - 1111_11_00/01/10 => reserved 
     - ideas: big-int/rational/float, envelop, multi-byte-tag
-    - ideas: holes/missing-data/partial-data/shape(schema?)
+    - ideas: holes/missing-data/partial-data/shape(schema?)/datatype(/class?)-tag
     - ideas: uuid/timestamp(also date, etc.)
 
 - 1111_010_0/1 => checksum for previous/next value;
