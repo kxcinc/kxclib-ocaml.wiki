@@ -182,7 +182,7 @@ notes
 properties: output length (incl. varlen w/ or w/o max), input length range
 properties: valid or invalid in bjmc-header (valid unless marked so)
 
-- 0 => bit-flipped version of the original data, truncated to output length keeping the front,
+- 0 => byte-by-byte copy of the original data, truncated to output length keeping the front,
        invalid in bjmc-header
 - 1 => SHA3, SHA3-384 being the recommended algorithm for bjmc
 - 2..6 => reserved
