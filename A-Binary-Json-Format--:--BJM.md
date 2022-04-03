@@ -124,6 +124,7 @@ notes
     - ideas: big-int/rational/float, envelop, multi-byte-tag
     - ideas: holes/missing-data/partial-data/shape(schema?)/datatype(/class?)-tag
     - ideas: uuid/timestamp(also date, etc.)
+    - ideas: header extension field
 
 - 1111_010_0/1 => checksum for previous/next value;
                   followed by 1 numeric symbol value, one nat, and 1 lenth-byte, where
