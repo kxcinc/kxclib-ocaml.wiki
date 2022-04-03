@@ -123,6 +123,7 @@ notes
 - 1111_11_00/01/10 => reserved 
     - ideas: big-int/rational/float, envelop, multi-byte-tag
     - ideas: holes/missing-data/partial-data/shape(schema?)
+    - ideas: uuid/timestamp(also date, etc.)
 
 - 1111_010_0/1 => checksum for previous/next value;
                   followed by 1 numeric symbol value, one nat, and 1 lenth-byte, where
