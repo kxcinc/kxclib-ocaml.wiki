@@ -32,7 +32,7 @@ uses :
 - 00(b{6}) or 1110_10_00/01/10/11 for Float, following bjmc encoding rule
 
 
-## basic format
+## basic structure
 each JSON value is encoded as a sequence of `token`s (of variable but deterministic length) and `blob`s (of fixed length). an encoded value always starts with a bjm-document-header (currently min 5bytes)
 
 multiple JSON encoded values appearing in the same file/input-source can (in case of bjmc, only the second form or a single value (i.e. a single header per file/input-source) is acceptable)
