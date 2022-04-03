@@ -22,7 +22,15 @@ type jsonm_token = [
 ```
 
 ## todo: +bjmf -- BJM Feast
-a variant that directly encodes jsonm_token sequences
+a variant that directly encodes jsonm_token sequences. does not need versioning
+
+magic : e2 98 ba (unicode : U+263A "White Smiling Face")
+
+uses :
+- same token for null, true/false, As/Ae, Os/Oe
+- 01(b{6}) starting and 10(b{6}) starting for `Name and `String; but use raw byte encoding
+- 1110_10_00/01/10/11 for `Float, following bjmc encoding rule
+
 
 ## basic format
 each JSON value is encoded as a sequence of `token`s (of variable but prefix-deterministic length) and `blob`s (of fixed length). an encoded value always starts with a bjm-document-header (currently min 5bytes)
