@@ -16,6 +16,18 @@ multiple JSON encoded values appearing in the same file/input-source can (in cas
   in this case, the doc-len and checksum (if included) in the header covers all the values; or
 3. a mix of the above
 
+## versioning
+in text, use the format `BJM.[version-number][optionally, "c/r"]`, e.g.
+- `BJM.0` => BJM, Version 0
+- `BJM.1` => BJM, Version 1
+- `BJM.0c` => BJM Canonical, Version 0
+- `BJM.0r` => BJM Relaxed, Version 0
+
+as an code-string, use the format `bjm[optionally, "c/r"][version-number]`, e.g.
+- `bjm0` => BJM, Version 0 (both c&r acceptable)
+- `bjmc0` => BJM Canonical, Version 0
+- `bjmr0` => BJM Relaxed, Version 0
+
 ## tags
 - 
 
