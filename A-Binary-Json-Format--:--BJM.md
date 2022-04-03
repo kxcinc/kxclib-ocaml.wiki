@@ -164,7 +164,7 @@ notes
       then len = (next k-bytes as unsigned int),
       then next len-bytes interpreted as unsigned int as the final value;
       in the case next 2bytes all 1's, the same scheme applies recursively
-    - otherwise, len = (next (c as unsigned int) bytes),
+    - otherwise, len = (c as unsigned int),
       then next len-bytes interpreted as unsigned int as the final value
 
 ## canonical base64-encoded data-string decision algorithm
